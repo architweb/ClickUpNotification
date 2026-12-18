@@ -10,7 +10,14 @@ WORKSPACE_ID="$2"
 CHANNEL_ID="$3"
 MESSAGE_ID_FILE="$4"
 
-API_TOKEN="$CLICKUP_API_TOKEN"
+# Strip whitespace/CR/LF that often sneak in when a secret is pasted.
+API_TOKEN=$(printf '%s' "${CLICKUP_API_TOKEN:-}" | tr -d '[:space:]')
+if [ -z "$API_TOKEN" ]; then
+  echo "::error::clickup_api_token is empty. ClickUp would reject the request with 'Authorization header required'."
+  echo "Check that the consumer passes 'clickup_api_token: \${{ secrets.CLICKUP_API_TOKEN }}', that the secret exists where this job runs"
+  echo "(repository vs. environment secret, reusable workflow needs 'secrets: inherit' or an explicit secret, fork/Dependabot PRs get no secrets)."
+  exit 1
+fi
 MAX_ATTEMPTS="${CLICKUP_MAX_ATTEMPTS:-3}"
 RETRY_BASE_DELAY="${CLICKUP_RETRY_BASE_DELAY:-2}"
 MAX_RETRY_AFTER=60
@@ -67,6 +74,9 @@ while true; do
 
   echo "::error::Failed to send notification to ClickUp. HTTP code: $HTTP_CODE"
   echo "ClickUp response: $(cat "$RESPONSE_FILE")"
+  if [ "$HTTP_CODE" = "400" ] || [ "$HTTP_CODE" = "401" ] || [ "$HTTP_CODE" = "403" ]; then
+    echo "Hint: authentication was rejected. Token length sent: ${#API_TOKEN} characters (value not shown)."
+  fi
   echo "Message length: $(jq -r '.content | length' "$PAYLOAD_FILE") characters"
   exit 1
 done

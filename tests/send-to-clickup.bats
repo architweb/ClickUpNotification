@@ -39,6 +39,15 @@ send() {
   refute_contains "$CURL_ARGS" 'pk_secret_token'
 }
 
+@test "fails fast with a clear message when the token is empty" {
+  stub_curl 200
+  export CLICKUP_API_TOKEN=""
+  send
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"clickup_api_token is empty"* ]]
+  [ ! -s "$CURL_ARGS" ]
+}
+
 @test "retries on 5xx and network errors, then succeeds" {
   stub_curl 503 000 200
   send

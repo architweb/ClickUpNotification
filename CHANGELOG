@@ -1,5 +1,11 @@
 # Changelog
 
+## [v3.3.2] - 2026-12-18
+
+### 🐛 Bug Fixes
+
+- **Release fix**: the `v3.3.1` tag pointed at the v3.3.0 code, so it did not contain the fixes below. v3.3.2 ships them. Use `@v3.3.2` instead of `@v3.3.1`
+
 ## [v3.3.1] - 2026-12-18
 
 ### 🐛 Bug Fixes

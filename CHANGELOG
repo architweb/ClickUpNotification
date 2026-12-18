@@ -1,10 +1,10 @@
 # Changelog
 
-## [v3.3.2] - 2026-12-18
+## [v3.3.3] - 2026-12-18
 
 ### 🐛 Bug Fixes
 
-- **Release fix**: the `v3.3.1` tag pointed at the v3.3.0 code, so it did not contain the fixes below. v3.3.2 ships them. Use `@v3.3.2` instead of `@v3.3.1`
+- **Release fix**: the `v3.3.1` and `v3.3.2` tags were created on commits that did not contain the fixes listed under v3.3.1 (empty-token guard, token whitespace trimming, auth failure hint). v3.3.3 ships them. Use `@v3.3.3`; do not use `@v3.3.1` or `@v3.3.2`
 
 ## [v3.3.1] - 2026-12-18
 

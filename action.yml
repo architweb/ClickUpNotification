@@ -145,12 +145,12 @@ runs:
     - name: ⏱️ Fetch Duration
       id: duration
       if: ${{ steps.status.outputs.notify == 'true' && inputs.show_fetch_duration == 'true' }}
-      uses: architweb/ClickUpNotification/steps/fetch-duration@v3.3.2
+      uses: architweb/ClickUpNotification/steps/fetch-duration@v3.3.3
 
     - name: 📝 Fetch Commits
       id: commits
       if: ${{ steps.status.outputs.notify == 'true' && steps.status.outputs.status == 'success' && inputs.show_changelog_commits == 'true' }}
-      uses: architweb/ClickUpNotification/steps/fetch-commits@v3.3.2
+      uses: architweb/ClickUpNotification/steps/fetch-commits@v3.3.3
       with:
         full_commit_message: ${{ inputs.full_commit_message }}
         show_commit_statistics: ${{ inputs.show_commit_statistics }}
@@ -165,7 +165,7 @@ runs:
     - name: 📢 Send ClickUp Notification
       id: notify
       if: ${{ steps.status.outputs.notify == 'true' }}
-      uses: architweb/ClickUpNotification/steps/send-notification@v3.3.2
+      uses: architweb/ClickUpNotification/steps/send-notification@v3.3.3
       with:
         clickup_api_token: ${{ inputs.clickup_api_token }}
         clickup_workspace_id: ${{ inputs.clickup_workspace_id }}

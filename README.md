@@ -122,7 +122,7 @@ jobs:
 
       - name: Send ClickUp Notification
         id: clickup
-        uses: architweb/ClickUpNotification@v3.3.0
+        uses: architweb/ClickUpNotification@v3.3.1
         if: always() # needed for failure/cancel notifications
         with:
           clickup_api_token: ${{ secrets.CLICKUP_API_TOKEN }}
@@ -141,7 +141,7 @@ jobs:
 ### Minimal (no duration or changelog)
 
 ```yaml
-- uses: architweb/ClickUpNotification@v3.3.0
+- uses: architweb/ClickUpNotification@v3.3.1
   with:
     clickup_api_token: ${{ secrets.CLICKUP_API_TOKEN }}
     clickup_workspace_id: ${{ secrets.CLICKUP_WORKSPACE_ID }}
@@ -155,7 +155,7 @@ jobs:
 ### Production release for a busy repository
 
 ```yaml
-- uses: architweb/ClickUpNotification@v3.3.0
+- uses: architweb/ClickUpNotification@v3.3.1
   with:
     # ... required inputs ...
     title: "🚀 Production Release"

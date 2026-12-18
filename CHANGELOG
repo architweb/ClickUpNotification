@@ -1,5 +1,13 @@
 # Changelog
 
+## [v3.3.1] - 2026-12-18
+
+### 🐛 Bug Fixes
+
+- **Clear error when `clickup_api_token` is empty**: the send step now fails immediately with an actionable message instead of ClickUp's `400 Authorization header required`. The token is never printed
+- **Token whitespace is stripped**: stray spaces, CR or LF pasted into the secret no longer corrupt the `Authorization` header
+- **Better auth failure output**: HTTP 400/401/403 responses now add a hint with the token length (never its value)
+
 ## [v3.3.0] - 2026-10-13
 
 ### 🎯 New Features

@@ -13,7 +13,7 @@ Read this file completely before changing anything. [README.md](README.md) is th
 | Type | GitHub Action, `runs.using: composite` |
 | Consumers | Other repositories' workflows: `uses: architweb/ClickUpNotification@vX.Y.Z` |
 | Published to | GitHub Marketplace (`branding` in [action.yml](action.yml)) |
-| Current version | `v3.3.0`, which is the first `## [v…]` heading in [CHANGELOG](CHANGELOG) |
+| Current version | `v3.3.1`, which is the first `## [v…]` heading in [CHANGELOG](CHANGELOG) |
 | License | MIT ([LICENSE](LICENSE)) |
 
 **What it does, in order:**
@@ -205,9 +205,9 @@ _…and N more commit(s)_ [View all](compare)             # only when truncated 
 [action.yml](action.yml) calls its sub-actions by **published tag**, not by relative path:
 
 ```yaml
-uses: architweb/ClickUpNotification/steps/fetch-duration@v3.3.0
-uses: architweb/ClickUpNotification/steps/fetch-commits@v3.3.0
-uses: architweb/ClickUpNotification/steps/send-notification@v3.3.0
+uses: architweb/ClickUpNotification/steps/fetch-duration@v3.3.1
+uses: architweb/ClickUpNotification/steps/fetch-commits@v3.3.1
+uses: architweb/ClickUpNotification/steps/send-notification@v3.3.1
 ```
 
 Relative `./steps/` paths resolve against the **consumer's** workspace, which broke external users before v2.0.1. Do **not** change these refs to `./steps/...` in the committed file.
